@@ -80,7 +80,7 @@ VERSION=0.2.2 ./nixos/build.sh sbom
 
 ```bash
 # nixpkgs 리비전은 flake.lock 의 nixpkgs 와 같은 값으로 고정한다 (컨테이너 이미지의 채널에 의존하지 않기 위해).
-REV=94c3211b0ee8ba969a3f12eb4aff8ba0f72971dd
+REV=3c1b4aef12b6d7161428c0a4caf721a9ebc69277
 docker run --rm -v nixcache:/nix -v "$(pwd)/nixos:/build" -w /build \
   -e NIX_PATH="nixpkgs=https://github.com/NixOS/nixpkgs/archive/$REV.tar.gz" nixos/nix sh -c "
   echo 'system-features = kvm benchmark big-parallel nixos-test uid-range' >> /etc/nix/nix.conf
