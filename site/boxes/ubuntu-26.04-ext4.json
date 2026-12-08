@@ -3,6 +3,27 @@
   "description": "Kubernetes-ready ubuntu-26.04-ext4 box (vmware_desktop arm64, virtualbox amd64). MIT License. https://github.com/dasomel/kube-ready-box",
   "versions": [
     {
+      "version": "0.3.8",
+      "providers": [
+        {
+          "name": "vmware_desktop",
+          "url": "https://github.com/dasomel/kube-ready-box/releases/download/v0.3.8/ubuntu-26.04-ext4-vmware_desktop-arm64-0.3.8.box",
+          "checksum_type": "sha256",
+          "checksum": "908a419eceb4243f5cd4b9b3d513d4da044bb6cdfdea8b564239e37b3df543ff",
+          "architecture": "arm64",
+          "default_architecture": true
+        },
+        {
+          "name": "virtualbox",
+          "url": "https://github.com/dasomel/kube-ready-box/releases/download/v0.3.8/ubuntu-26.04-ext4-virtualbox-amd64-0.3.8.box",
+          "checksum_type": "sha256",
+          "checksum": "8ae469731c3709ae4b08e81b80a8919583a0741757cabf91a225444f5213aca7",
+          "architecture": "amd64",
+          "default_architecture": true
+        }
+      ]
+    },
+    {
       "version": "0.3.7",
       "providers": [
         {

@@ -3,6 +3,27 @@
   "description": "Kubernetes-ready ubuntu-26.04-xfs box (vmware_desktop arm64, virtualbox amd64). MIT License. https://github.com/dasomel/kube-ready-box",
   "versions": [
     {
+      "version": "0.3.8",
+      "providers": [
+        {
+          "name": "vmware_desktop",
+          "url": "https://github.com/dasomel/kube-ready-box/releases/download/v0.3.8/ubuntu-26.04-xfs-vmware_desktop-arm64-0.3.8.box",
+          "checksum_type": "sha256",
+          "checksum": "7a48f17bcfc510982d4b2c35a6df43bb4df167f17eb53e52671ad91c7329e4f6",
+          "architecture": "arm64",
+          "default_architecture": true
+        },
+        {
+          "name": "virtualbox",
+          "url": "https://github.com/dasomel/kube-ready-box/releases/download/v0.3.8/ubuntu-26.04-xfs-virtualbox-amd64-0.3.8.box",
+          "checksum_type": "sha256",
+          "checksum": "dbdbf84fa3357827463c23192bbbea73d82d71abaac49bcc623b642655d8c9d8",
+          "architecture": "amd64",
+          "default_architecture": true
+        }
+      ]
+    },
+    {
       "version": "0.3.7",
       "providers": [
         {
