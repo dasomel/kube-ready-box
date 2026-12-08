@@ -7,6 +7,86 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.8] - 2026-12-08
+
+Security rebuild of all boxes: Ubuntu (0.3.8), Rocky 9 (0.1.6) and NixOS (0.2.5). The daily Box CVE
+scan failed every day from 2026-12-01 to 2026-12-07 (issue [#132](https://github.com/dasomel/kube-ready-box/issues/132), last run
+[47793564506](https://github.com/dasomel/kube-ready-box/actions/runs/47793564506)) because of the Rocky 9 0.1.5 boxes; Ubuntu passed the
+scan but carried a MEDIUM backlog and was rebuilt in the same release. All 11 archives are assets of
+`v0.3.8`, so every catalog's latest version comes from one release again (Ubuntu 24.04 and 26.04
+`0.3.8`, Rocky 9 `0.1.6`, NixOS `0.2.5`). No source change was needed for Ubuntu or Rocky: the
+build's `apt-get full-upgrade` and `dnf -y update` picked the fixes up. Source revision: `4f20b2d`.
+Security response history: `docs/security-response.md`.
+
+| Box | Version | Provider | Arch | Kernel | Size |
+|---|---|---|---|---|---|
+| `dasomel/ubuntu-24.04-ext4` | 0.3.8 | vmware_desktop | arm64 | 6.8.0-155-generic | 1.45 GiB |
+| `dasomel/ubuntu-24.04-xfs` | 0.3.8 | vmware_desktop | arm64 | 6.8.0-155-generic | 1.55 GiB |
+| `dasomel/ubuntu-26.04-ext4` | 0.3.8 | vmware_desktop | arm64 | 7.0.0-48-generic | 1.74 GiB |
+| `dasomel/ubuntu-26.04-xfs` | 0.3.8 | vmware_desktop | arm64 | 7.0.0-48-generic | 1.97 GiB |
+| `dasomel/rocky-9-ext4` | 0.1.6 | vmware_desktop | arm64 | 5.14.0-741.29.1.el9_9.aarch64 | 1.82 GiB |
+| `dasomel/rocky-9-xfs` | 0.1.6 | vmware_desktop | arm64 | 5.14.0-741.29.1.el9_9.aarch64 | 1.98 GiB |
+| `dasomel/ubuntu-24.04-ext4` | 0.3.8 | virtualbox | amd64 | 6.8.0-155-generic | 1.60 GiB |
+| `dasomel/ubuntu-24.04-xfs` | 0.3.8 | virtualbox | amd64 | 6.8.0-155-generic | 1.64 GiB |
+| `dasomel/ubuntu-26.04-ext4` | 0.3.8 | virtualbox | amd64 | 7.0.0-48-generic | 1.69 GiB |
+| `dasomel/ubuntu-26.04-xfs` | 0.3.8 | virtualbox | amd64 | 7.0.0-48-generic | 1.89 GiB |
+| `dasomel/nixos-kube-ready` | 0.2.5 | libvirt | arm64 | 6.18.66 | 0.97 GiB |
+
+Kernels moved on all three families (Ubuntu 24.04 `6.8.0-151-generic` -> `6.8.0-155-generic`,
+26.04 `7.0.0-44-generic` -> `7.0.0-48-generic`, Rocky `5.14.0-741.27.1.el9_9.aarch64` ->
+`5.14.0-741.29.1.el9_9.aarch64`, NixOS `6.18.64` -> `6.18.66`). Every Ubuntu and Rocky candidate
+was gated with `tools/release/verify-candidate.sh`: Trivy 0.76.0 scan status PASS, **0 fixable
+OS-package CVEs**, plus the same one fixable MEDIUM `yq` finding as 0.3.5 to 0.3.7
+(CVE-2026-97054; `yq` v4.54.3 is still the latest upstream release, checked 2026-12-08). The
+`vmware_desktop` arm64 boxes were built with `tools/release/build-arm64.sh` and boot-verified on
+VMware Fusion (guest checks, `vagrant reload`, `verify_box.sh --rfp-profile` failures=0 on Ubuntu or
+Rocky preflight status PASS on Rocky). The Ubuntu guests showed 0 pending `-security` packages, with
+`openssl` `3.0.13-0ubuntu3.18` on 24.04 and `3.5.5-1ubuntu3.8` on 26.04. The `virtualbox` amd64 Ubuntu
+boxes were built and boot-tested by `.github/workflows/build-amd64.yml`: 24.04 in run
+[47937966797](https://github.com/dasomel/kube-ready-box/actions/runs/47937966797) and 26.04 in run
+[47937971759](https://github.com/dasomel/kube-ready-box/actions/runs/47937971759), both on the first attempt. The 24.04 ext4 arm64 build
+needed three attempts (Packer "Script disconnected unexpectedly", [mistakes log
+#26](docs/mistakes-log.md); an immediate retry reached the previous attempt's VM address and failed
+on its dpkg lock; the third, from a clean state, passed) and the 24.04 xfs arm64 build needed two
+(its first try hit the same stale address). All other boxes built on the first attempt. NixOS 0.2.5
+was boot-verified with `vagrant-qemu` (0 failed units, `containerd` active); its
+`nixos/preflight.sh` result is unchanged from the 0.2.x baseline (`containerd_systemdcgroup` FAIL,
+`runtime_runc` UNKNOWN, `time_sync` UNKNOWN). NixOS is not scannable by Trivy, so its scan status is
+UNKNOWN, not PASS. Exact archives, checksums and validation scope:
+[release evidence](docs/releases/v0.3.8-evidence.json).
+
+### Security
+
+- **Rocky 9 0.1.5 -> 0.1.6 (kernel CRITICAL/HIGH, and more)**: the shipped 0.1.5 boxes had fixable
+  CRITICAL and HIGH CVEs: kernel `5.14.0-741.27.1.el9_9` -> `5.14.0-741.29.1.el9_9` (40 CVE ids
+  including CRITICAL, for example CVE-2026-46280, CVE-2026-53360, CVE-2026-63830) and
+  `5.14.0-741.28.1` (2 HIGH), `sqlite-libs` `3.34.1-11` -> `3.34.1-12` (9 HIGH), `git` `2.52.0-1` ->
+  `2.52.1-1` (4 HIGH) and `json-glib` (1 HIGH), plus MEDIUM `libmodulemd` and `python3`
+  `3.9.25-16` -> `3.9.25-17`. Read in the booted 0.1.6 guest: kernel
+  `5.14.0-741.29.1.el9_9.aarch64`, `glibc` `2.34-290.el9_9`, `openssl` `3.5.9-1.el9_9`,
+  `openssh-server` `9.9p1-17.el9_9.rocky.0.1`.
+- **Ubuntu 24.04 0.3.6 -> 0.3.8 (MEDIUM backlog and kernel)**: the shipped 0.3.6 boxes passed the
+  daily scan but carried 129 fixable MEDIUM and 2 LOW findings: `rsync` (34 CVEs), `sqlite` (10),
+  `python3.12` (7), `jq` (6), `openssl` `3.0.13-0ubuntu3.16` -> `3.0.13-0ubuntu3.18` (4), `git` (3),
+  `util-linux`, `rsyslog`, `libtiff`, `expat`, `libevent`, `gpgme` and `cyrus-sasl`. The rebuilt
+  boxes also carry kernel `6.8.0-155-generic` (was `6.8.0-151-generic`), read in the booted guest.
+- **Ubuntu 26.04 0.3.7 -> 0.3.8 (MEDIUM backlog and kernel)**: the shipped 0.3.7 boxes passed the
+  daily scan but carried 147 fixable MEDIUM and 1 LOW findings: `rsync` (33 CVEs), `sqlite` (10),
+  `openssl` `3.5.5-1ubuntu3.7` -> `3.5.5-1ubuntu3.8` (9), `jq` (6), `perl`
+  `5.40.1-7ubuntu0.4` -> `5.40.1-7ubuntu0.5` (5), `git`, `util-linux`, `rsyslog`, `expat`,
+  `libevent`, `gpgme` and `cyrus-sasl`. The rebuilt boxes also carry kernel `7.0.0-48-generic` (was
+  `7.0.0-44-generic`), read in the booted guest.
+- **NixOS 0.2.4 -> 0.2.5 (kernel 6.18.64 -> 6.18.66, [PR #134](https://github.com/dasomel/kube-ready-box/pull/134))**: the `nixpkgs` pin
+  moved from `nixos-26.05` `94c3211` to `3c1b4ae` (2026-12-05). Only the kernel changed; OpenSSH
+  10.6p2, OpenSSL 3.6.5, glibc 2.42, containerd 2.3.3, runc 1.4.3, systemd 260.5, sqlite 3.53.3,
+  git 2.54.0 and rsync 3.5.2 are unchanged (measured from the `nixpkgs` version attributes; kernel,
+  OpenSSH and OpenSSL also read in the booted guest).
+- **Still open: `yq` v4.54.3 (Go 1.27.3) carries Go standard-library CVE-2026-97054** (`net/http`
+  server `MaxBytesReader` issue; fixed in Go 1.27.4 / 1.26.11; rated MEDIUM by Trivy). Upstream `yq`
+  has no release built with a fixed Go yet (v4.54.3 is still the latest, checked 2026-12-08), so
+  every Ubuntu 0.3.8 and Rocky 0.1.6 candidate scan reports one fixable MEDIUM finding for
+  `usr/local/bin/yq`. No scan exception was added; see `docs/build-inputs.md`.
+
 ## [0.3.7] - 2026-11-28
 
 Security rebuild of Rocky 9 (0.1.5) and Ubuntu 26.04 (0.3.7). The daily Box CVE scan failed on
@@ -1091,7 +1171,8 @@ vagrant up
 
 ---
 
-[Unreleased]: https://github.com/dasomel/kube-ready-box/compare/v0.3.7...HEAD
+[Unreleased]: https://github.com/dasomel/kube-ready-box/compare/v0.3.8...HEAD
+[0.3.8]: https://github.com/dasomel/kube-ready-box/compare/v0.3.7...v0.3.8
 [0.3.7]: https://github.com/dasomel/kube-ready-box/compare/v0.3.6...v0.3.7
 [0.3.6]: https://github.com/dasomel/kube-ready-box/compare/v0.3.5...v0.3.6
 [0.3.5]: https://github.com/dasomel/kube-ready-box/compare/v0.3.4...v0.3.5
