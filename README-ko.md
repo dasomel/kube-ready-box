@@ -158,9 +158,12 @@ sudo kubeadm init --pod-network-cidr=10.244.0.0/16
 ## Box 튜닝 확인
 
 ```bash
-# 튜닝 설정 확인
-vagrant ssh -c "cat /etc/vagrant-box/info.json"
-vagrant ssh -c "/bin/bash /etc/vagrant-box/check-tuning.sh"
+# 박스 정보, 빌드 출처, 매니페스트
+vagrant ssh -c "cat /etc/vagrant-box/info.txt"
+vagrant ssh -c "cat /etc/vagrant-box/manifest.json"
+
+# Kubernetes 노드 사전 점검 (Ubuntu 박스, 기계 판독용 출력은 `json` 인자 추가)
+vagrant ssh -c "k8s-node-preflight"
 ```
 
 ## 문서

@@ -98,7 +98,7 @@ vagrant ssh
 vagrant ssh node-1
 
 # 명령어 직접 실행
-vagrant ssh -c "cat /etc/vagrant-box/info.json"
+vagrant ssh -c "cat /etc/vagrant-box/info.txt"
 ```
 
 ---

@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `tools/node-readiness-manifest.sh` defaulted to `/etc/vagrant-box/info.json`, which no build creates, so a run
+  without arguments failed on the missing file. It now defaults to `/etc/vagrant-box/manifest.json`, which every
+  box (Ubuntu, Rocky, NixOS) ships with a `version` field.
+- Docs now match the code: README/README-ko "Verify Box Tuning" uses `info.txt`, `manifest.json` and
+  `k8s-node-preflight` instead of the nonexistent `info.json` and `check-tuning.sh`; `docs/architecture.md` describes
+  the live-server ISO + autoinstall (Ubuntu), minimal ISO + kickstart (Rocky) and nixos-generators (NixOS) build
+  inputs instead of a cloud image; `packer/README.md` matches today's layout, Rocky targets, variables, output names,
+  script order and Packer 1.10+ requirement.
+
 ## [0.3.8] - 2026-12-08
 
 Security rebuild of all boxes: Ubuntu (0.3.8), Rocky 9 (0.1.6) and NixOS (0.2.5). The daily Box CVE
