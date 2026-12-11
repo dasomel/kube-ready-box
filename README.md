@@ -161,9 +161,12 @@ sudo kubeadm init --pod-network-cidr=10.244.0.0/16
 ## Verify Box Tuning
 
 ```bash
-# Check tuning settings
-vagrant ssh -c "cat /etc/vagrant-box/info.json"
-vagrant ssh -c "/bin/bash /etc/vagrant-box/check-tuning.sh"
+# Box info, build provenance and manifest
+vagrant ssh -c "cat /etc/vagrant-box/info.txt"
+vagrant ssh -c "cat /etc/vagrant-box/manifest.json"
+
+# Kubernetes node preflight check (Ubuntu boxes; add `json` for machine-readable output)
+vagrant ssh -c "k8s-node-preflight"
 ```
 
 ## Documentation

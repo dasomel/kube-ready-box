@@ -6,7 +6,7 @@ Kube Ready Box produces reproducible, Kubernetes-ready VM images. It prepares th
 
 ```mermaid
 flowchart LR
-    A["Ubuntu cloud image"] --> B["Packer templates"]
+    A["Ubuntu live-server ISO + autoinstall"] --> B["Packer templates"]
     B --> C["Provisioning modules"]
     C --> D["Provider box"]
     D --> E["Vagrant VM"]
@@ -14,6 +14,8 @@ flowchart LR
     C -. configures .-> C1["Kernel · network · storage"]
     C -. verifies .-> C2["Security · time · observability"]
 ```
+
+The Ubuntu boxes are installed from the official live-server ISO with an autoinstall (cloud-init NoCloud) seed served from `packer/http/autoinstall-<fs>/`; the Packer templates then run the provisioning scripts and package the box. Rocky 9 boxes follow the same Packer flow from the Rocky minimal ISO with a kickstart file (`packer/http/rocky-9-<fs>/ks.cfg`). NixOS boxes do not use Packer: `nixos/build.sh` builds them with nixos-generators from `nixos/configuration.nix` (also exposed as `nixos/flake.nix` outputs).
 
 The product boundary is the provider box and its verified OS contract. Cluster lifecycle remains owned by the consuming project.
 

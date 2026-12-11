@@ -92,7 +92,7 @@ EXAMPLES:
   $0 --os=rocky vmware-arm64        # Build Rocky 9 VMware ARM64 box (ext4)
 
 REQUIREMENTS:
-  - Packer 1.8+
+  - Packer 1.10+
   - VirtualBox 7.1+ (for ARM64 support)
   - VMware Fusion (for VMware boxes)
   - 20GB+ free disk space per box

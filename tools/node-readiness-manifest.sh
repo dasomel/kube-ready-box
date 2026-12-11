@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-BOX="${1:-/etc/vagrant-box/info.json}"
+BOX="${1:-/etc/vagrant-box/manifest.json}"
 READINESS="${2:-/etc/vagrant-box/node-readiness.json}"
 OUT="${3:-/etc/vagrant-box/node-readiness-manifest.json}"
 

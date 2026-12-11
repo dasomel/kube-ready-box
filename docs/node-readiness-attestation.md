@@ -18,7 +18,7 @@ After generating readiness evidence:
 tools/node-readiness-manifest.sh
 ```
 
-The manifest binds the box `info.json` digest and readiness report digest to the validator schema/version.
+The manifest binds the box metadata digest (default `/etc/vagrant-box/manifest.json`, which carries the box `version`) and readiness report digest to the validator schema/version.
 
 ## Drift
 
@@ -28,7 +28,7 @@ Capture a fresh report after provisioning/customization and compare it with the 
 tools/node-readiness-drift.sh
 ```
 
-A changed effective security/runtime/network/storage state is reported as `DRIFT`. If the fresh report cannot be produced or is not valid JSON, the script exits 2 (never `NO_DRIFT`). An unreadable `info.json` version is recorded as `UNKNOWN` in the manifest.
+A changed effective security/runtime/network/storage state is reported as `DRIFT`. If the fresh report cannot be produced or is not valid JSON, the script exits 2 (never `NO_DRIFT`). An unreadable box `version` is recorded as `UNKNOWN` in the manifest.
 
 ## Offline reproducibility
 
