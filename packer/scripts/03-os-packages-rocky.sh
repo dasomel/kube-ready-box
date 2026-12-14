@@ -87,11 +87,11 @@ for a in json.load(sys.stdin).get("assets", []):
 # 그대로 재사용한다 - yq 바이너리는 배포판 무관 정적 Go 바이너리라 같은
 # YQ_VERSION이면 동일 아티팩트/체크섬이다.
 echo "Installing yq..."
-YQ_VERSION="${YQ_VERSION:-v4.54.3}"
+YQ_VERSION="${YQ_VERSION:-v4.55.1}"
 ARCH=$(uname -m)
 case "$ARCH" in
-  x86_64) YQ_ARCH=amd64; YQ_SHA256="${YQ_SHA256:-129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973}" ;;
-  aarch64) YQ_ARCH=arm64; YQ_SHA256="${YQ_SHA256:-89f69310b61b68d1245065a1241d1fc843f7a36cd6103ffd77ad987613bd1b67}" ;;
+  x86_64) YQ_ARCH=amd64; YQ_SHA256="${YQ_SHA256:-6e92be74575f4a03255b0aff9f7fcba37071a26c955387d4f62ca21ed4e190e9}" ;;
+  aarch64) YQ_ARCH=arm64; YQ_SHA256="${YQ_SHA256:-69d0349df0e6b6bcedc7261d4672c09169505fbbbce277e4a20dcec8ee7580e9}" ;;
   *) echo "No pinned yq checksum for architecture '$ARCH'; refusing to install unverified binary" >&2; exit 1 ;;
 esac
 fetch_release_asset mikefarah/yq "${YQ_VERSION}" "yq_linux_${YQ_ARCH}" /tmp/yq
