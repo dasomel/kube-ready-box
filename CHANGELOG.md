@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **gVisor 20261026.0 -> 20261123.2** (`packer/scripts/10-sandbox-runtime.sh`, `SANDBOX_PROFILE=1` only): newest
+  release past the 14-day cooling window (tagged 2026-11-28; `20261130.0` was tagged 2026-12-02 and is still
+  cooling). Per-arch tarball SHA-256 values match the release's `SHA256SUMS`; the tarball keeps the same member
+  layout (`runsc`, shim, seven `gvisor-bin/` sidecars). The previous `20261026.0` pins stay as the rollback
+  target. Container-level evidence only (script run in an isolated mount namespace on Ubuntu 24.04 amd64,
+  `runsc --version` = `release-20261123.2`); no box has been built with it yet.
+- Docs: the post-install Kubernetes examples (README, README-ko, `docs/usage.md`, `docs/k8s-post-install.md`)
+  now use v1.37 instead of the end-of-life v1.31, matching the Lima PoC (`test-vm/lima`, v1.37). The kubeadm
+  config example moves from `kubeadm.k8s.io/v1beta3`, which kubeadm v1.37 no longer ships, to `v1beta4`;
+  crictl example `v1.37.0`.
+
 ### Fixed
 
 - `tools/node-readiness-manifest.sh` defaulted to `/etc/vagrant-box/info.json`, which no build creates, so a run
