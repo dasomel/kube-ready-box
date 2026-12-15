@@ -171,7 +171,7 @@ sudo systemctl restart containerd
 
 ```bash
 # K8s 저장소 추가 (원하는 버전 선택)
-K8S_VERSION="v1.31"  # 또는 v1.30, v1.29 등
+K8S_VERSION="v1.37"  # 또는 v1.36, v1.35 등 (지원 중인 마이너)
 curl -fsSL "https://pkgs.k8s.io/core:/stable:/${K8S_VERSION}/deb/Release.key" | \
   sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/${K8S_VERSION}/deb/ /" | \
@@ -235,9 +235,9 @@ containerLogMaxFiles: 5
 ```bash
 # kubeadm-config.yaml
 cat <<EOF > kubeadm-config.yaml
-apiVersion: kubeadm.k8s.io/v1beta3
+apiVersion: kubeadm.k8s.io/v1beta4   # v1beta3은 kubeadm v1.37에서 제거됨
 kind: ClusterConfiguration
-kubernetesVersion: "v1.31.0"
+kubernetesVersion: "v1.37.4"
 networking:
   podSubnet: "10.244.0.0/16"
 ---
@@ -409,8 +409,8 @@ Box에는 **포함되지 않음**. `crictl`(cri-tools)은 K8s 마이너 버전�
 버전을 설치해야 하므로, 설치할 K8s 버전이 확정된 이후 사용자가 직접 설치합니다.
 
 ```bash
-# 예: K8s v1.31 사용 시
-VERSION="v1.31.0"
+# 예: K8s v1.37 사용 시
+VERSION="v1.37.0"
 ARCH=$(dpkg --print-architecture)   # amd64 / arm64
 curl -LO "https://github.com/kubernetes-sigs/cri-tools/releases/download/${VERSION}/crictl-${VERSION}-linux-${ARCH}.tar.gz"
 sudo tar zxvf "crictl-${VERSION}-linux-${ARCH}.tar.gz" -C /usr/local/bin
