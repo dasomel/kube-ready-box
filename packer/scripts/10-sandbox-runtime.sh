@@ -77,10 +77,12 @@ cd "$tmp_dir"
 
 # D1: 20261026.0 부터 tarball 만 배포하므로 아키텍처별 SHA-256 을 코드에 고정한다.
 # 새 릴리스는 해시 추가 또는 GVISOR_SHA256 지정이 필요하지만, 불일치 시 설치 전에 중단한다.
-gvisor_release="${GVISOR_RELEASE:-20261026.0}"
+gvisor_release="${GVISOR_RELEASE:-20261123.2}"
 case "${gvisor_release}:${target_arch}" in
   20261026.0:x86_64) pinned_sha256="096589d2d6078ba4caa26aa0200932f571aa5da9d08a5156b98ab1d93fa54468" ;;
   20261026.0:aarch64) pinned_sha256="6b03c9d53f46b5ac56fd32522f38f108645e9f80a26a335e86ad1e09dcdaefda" ;;
+  20261123.2:x86_64) pinned_sha256="476ad90adc3eb66c825fda773a862510d521bbd06e750329c8367776abe29860" ;;
+  20261123.2:aarch64) pinned_sha256="ddf892c1343e4e9d9e52ddacc6b1df31d8101b4f4d858914b250f34ab2dabfc3" ;;
   *) pinned_sha256="" ;;
 esac
 gvisor_sha256="${GVISOR_SHA256:-$pinned_sha256}"
