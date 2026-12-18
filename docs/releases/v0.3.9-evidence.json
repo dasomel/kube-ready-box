@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "release": "v0.3.9",
+  "source_commit": "1b7c87b",
+  "observed_at": "2026-12-19",
+  "trigger": "Box CVE scan #136: rebuild for yq v4.55.1 (CVE-2026-97054), OS package HIGH/CRITICAL (shadow, kernel, glibc; Rocky expat/dbus). arm64 boxes built at 4708fce, amd64 CI boxes at 1b7c87b (#139 gVisor pin); ubuntu-26.04-xfs arm64 not built (installer stall x4, mistakes-log #28), stays 0.3.8",
+  "images": [
+    {
+      "file": "rocky-9-ext4-vmware_desktop-arm64-0.1.7.box",
+      "sha256": "a54717baa18c971299ff68e9547255522630f3e1df447e337228cc8ad0e95787",
+      "box": "dasomel/rocky-9-ext4",
+      "version": "0.1.7",
+      "provider": "vmware_desktop",
+      "architecture": "arm64",
+      "kernel": "5.14.0-741.37.1.el9_9.aarch64",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "PASS",
+        "log": "boot-rocky-9-ext4-try1.log",
+        "attempts": [
+          "boot-rocky-9-ext4-try1.log:rc=0"
+        ],
+        "note": null
+      }
+    },
+    {
+      "file": "rocky-9-xfs-vmware_desktop-arm64-0.1.7.box",
+      "sha256": "e1662a029c10eae07e6ac3cba080adabe22a77a0dec6e276a13094f6db17af5f",
+      "box": "dasomel/rocky-9-xfs",
+      "version": "0.1.7",
+      "provider": "vmware_desktop",
+      "architecture": "arm64",
+      "kernel": "5.14.0-741.37.1.el9_9.aarch64",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "PASS",
+        "log": "boot-rocky-9-xfs-try1.log",
+        "attempts": [
+          "boot-rocky-9-xfs-try1.log:rc=0"
+        ],
+        "note": null
+      }
+    },
+    {
+      "file": "ubuntu-24.04-ext4-virtualbox-amd64-0.3.9.box",
+      "sha256": "5bfd69138c433e54aa1e441321dbf05759a1cd0b7363ca25039556eb7ef76b77",
+      "box": "dasomel/ubuntu-24.04-ext4",
+      "version": "0.3.9",
+      "provider": "virtualbox",
+      "architecture": "amd64",
+      "kernel": "6.8.0-155-generic",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "PASS",
+        "log": "https://github.com/dasomel/kube-ready-box/actions/runs/50297028742",
+        "attempts": [
+          "build-amd64.yml run 50297028742 (ext4 job): success"
+        ],
+        "note": null
+      }
+    },
+    {
+      "file": "ubuntu-24.04-ext4-vmware_desktop-arm64-0.3.9.box",
+      "sha256": "463d02e12a98be2451b02f343a173c5d4e9137774fc411bce9f59cc56429baf3",
+      "box": "dasomel/ubuntu-24.04-ext4",
+      "version": "0.3.9",
+      "provider": "vmware_desktop",
+      "architecture": "arm64",
+      "kernel": "6.8.0-155-generic",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "PASS",
+        "log": "boot-ubuntu-24.04-ext4-try1.log",
+        "attempts": [
+          "boot-ubuntu-24.04-ext4-try1.log:rc=0"
+        ],
+        "note": null
+      }
+    },
+    {
+      "file": "ubuntu-24.04-xfs-virtualbox-amd64-0.3.9.box",
+      "sha256": "df73d767f1f48a65a2de68af0ddfe63c14e4556dd560c4ed514d770551e05133",
+      "box": "dasomel/ubuntu-24.04-xfs",
+      "version": "0.3.9",
+      "provider": "virtualbox",
+      "architecture": "amd64",
+      "kernel": "6.8.0-155-generic",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "PASS",
+        "log": "https://github.com/dasomel/kube-ready-box/actions/runs/50297028742",
+        "attempts": [
+          "build-amd64.yml run 50297028742 (xfs job): success"
+        ],
+        "note": null
+      }
+    },
+    {
+      "file": "ubuntu-24.04-xfs-vmware_desktop-arm64-0.3.9.box",
+      "sha256": "18c3d03bd53e57c4c72e8eb1701059c87d017f467d9f1bd6e001328db8efa3fd",
+      "box": "dasomel/ubuntu-24.04-xfs",
+      "version": "0.3.9",
+      "provider": "vmware_desktop",
+      "architecture": "arm64",
+      "kernel": "6.8.0-155-generic",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "PASS",
+        "log": "boot-ubuntu-24.04-xfs-try2.log",
+        "attempts": [
+          "boot-ubuntu-24.04-xfs-try1.log:rc=255",
+          "boot-ubuntu-24.04-xfs-try2.log:rc=0"
+        ],
+        "note": null
+      }
+    },
+    {
+      "file": "ubuntu-26.04-ext4-virtualbox-amd64-0.3.9.box",
+      "sha256": "d4d9c5afaacc534e5c2399759615e01fd878ef9c878dfcef8e75fc09197182fb",
+      "box": "dasomel/ubuntu-26.04-ext4",
+      "version": "0.3.9",
+      "provider": "virtualbox",
+      "architecture": "amd64",
+      "kernel": "7.0.0-48-generic",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "PASS",
+        "log": "https://github.com/dasomel/kube-ready-box/actions/runs/50297035152",
+        "attempts": [
+          "build-amd64.yml run 50297035152 (ext4 job): success"
+        ],
+        "note": null
+      }
+    },
+    {
+      "file": "ubuntu-26.04-ext4-vmware_desktop-arm64-0.3.9.box",
+      "sha256": "7cd3cda61e3873fc53058a3f9e89f28aa8a2f3374f8bd7bb8ef10ccfcc45929e",
+      "box": "dasomel/ubuntu-26.04-ext4",
+      "version": "0.3.9",
+      "provider": "vmware_desktop",
+      "architecture": "arm64",
+      "kernel": "7.0.0-48-generic",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "PASS",
+        "log": "boot-ubuntu-26.04-ext4-try2.log",
+        "attempts": [
+          "boot-ubuntu-26.04-ext4-try1.log:rc=0",
+          "boot-ubuntu-26.04-ext4-try2.log:rc=0"
+        ],
+        "note": null
+      }
+    },
+    {
+      "file": "ubuntu-26.04-xfs-virtualbox-amd64-0.3.9.box",
+      "sha256": "c87c0dbb454838c786a61dd1ef3ebb0cc817c30d8600d2e2ff8e876497a1e59c",
+      "box": "dasomel/ubuntu-26.04-xfs",
+      "version": "0.3.9",
+      "provider": "virtualbox",
+      "architecture": "amd64",
+      "kernel": "7.0.0-48-generic",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "PASS",
+        "log": "https://github.com/dasomel/kube-ready-box/actions/runs/50297035152",
+        "attempts": [
+          "build-amd64.yml run 50297035152 (xfs job): success"
+        ],
+        "note": null
+      }
+    }
+  ]
+}
