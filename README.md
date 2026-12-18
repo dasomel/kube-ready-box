@@ -13,9 +13,10 @@ Kubernetes-ready Ubuntu Vagrant Box with OS-level optimizations. Supports **24.0
 >
 > | Box | Version | Provider (arch) |
 > |---|---|---|
-> | `dasomel/ubuntu-24.04-ext4`, `dasomel/ubuntu-24.04-xfs` | 0.3.8 | `vmware_desktop` (arm64), `virtualbox` (amd64) |
-> | `dasomel/ubuntu-26.04-ext4`, `dasomel/ubuntu-26.04-xfs` | 0.3.8 | `vmware_desktop` (arm64), `virtualbox` (amd64) |
-> | `dasomel/rocky-9-ext4`, `dasomel/rocky-9-xfs` | 0.1.6 | `vmware_desktop` (arm64) |
+> | `dasomel/ubuntu-24.04-ext4`, `dasomel/ubuntu-24.04-xfs` | 0.3.9 | `vmware_desktop` (arm64), `virtualbox` (amd64) |
+> | `dasomel/ubuntu-26.04-ext4` | 0.3.9 | `vmware_desktop` (arm64), `virtualbox` (amd64) |
+> | `dasomel/ubuntu-26.04-xfs` | 0.3.9 (`virtualbox` amd64), 0.3.8 (`vmware_desktop` arm64) | `vmware_desktop` (arm64), `virtualbox` (amd64) |
+> | `dasomel/rocky-9-ext4`, `dasomel/rocky-9-xfs` | 0.1.7 | `vmware_desktop` (arm64) |
 > | `dasomel/nixos-kube-ready` | 0.2.5 | `libvirt` (arm64; also `vagrant-qemu`) |
 >
 > Ubuntu amd64 boxes are VirtualBox only: they are built and boot-tested on GitHub's x86 runners, which run VirtualBox but not VMware. There are no VirtualBox arm64 boxes (VirtualBox SSH cannot be verified on the arm64 build host) and no Rocky/NixOS amd64 boxes.
