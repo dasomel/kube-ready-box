@@ -196,3 +196,10 @@
     - 원인: apparmor 패키지의 `/usr/lib/sysctl.d/10-apparmor.conf`가 `kernel.apparmor_restrict_unprivileged_unconfined = 1`을 켠다. runc는 root일 때 `exec <profile>`을 요청한 뒤 컨테이너 권한으로 내려가며 CAP_MAC_OVERRIDE를 잃고, 커널은 exec 시점에 전환을 스택으로 바꾼다(감사 로그 `change_profile unprivileged unconfined converted to stacking`). 0.3.1 박스에 같은 k3s(v1.36.6, runc 1.4.2)를 올려도 재현됐으므로 0.3.1→0.3.5 회귀가 아니다. `box_version` 고정으로는 해결되지 않는다.
     - 해결: `04-k8s-prereq.sh`가 키가 있는 커널에서 `/etc/sysctl.d/20-apparmor.conf`에 값 0을 쓴다. 이 값이 적용되기 전에 만들어진 컨테이너는 라벨을 유지하므로 재부팅이나 파드 재생성이 필요하다. `k8s-node-preflight`의 `sysctl_kernel_apparmor_restrict_unprivileged_unconfined`가 1이면 FAIL로 판정한다(`tools/tests/packer-embedded-apparmor-unconfined-test.sh`). Ubuntu 보안 강화 한 겹을 끄는 결정이며 AppArmor 자체(`apparmor` 검사)는 계속 enabled여야 한다.
     - 진단: 노드에서 `cat /proc/<pid>/attr/current`가 `//&unconfined`로 끝나면 이 문제다. `aa-exec`나 셸에서 직접 `exec` 전환을 걸면 정상 라벨이 나오므로 그것만으로 커널 탓으로 판단하지 않는다.
+
+35. **Ubuntu 26.04 xfs arm64 설치 정체: 옮겨 적은 콘솔 출력을 증거로 쓰지 말 것**
+    - 증상: 2026-12-18~19 xfs arm64 빌드 6건이 모두 설치 단계에서 정체했다(언어 선택 화면, 설치기 SSH 인증 거부, DHCP 임대 없음). 11/16에는 같은 ISO로 성공했고 ext4는 같은 날 성공했다. v0.3.9에서 이 박스를 제외했다(#142).
+    - 오진: 사용자가 콘솔에서 옮겨 적은 `/proc/cmdline`(`d=noclod-net`)을 키 유실의 증거로 보고 `boot_key_interval`을 추가했다. 다음 시도에서 같은 화면에서 멈췄고, 정확히 옮긴 cmdline은 정상(`autoinstall ds=nocloud-net;s=...`)이었다. 옮겨 적은 글에는 `journalcti`, `--no-paper` 같은 오타가 섞여 있었다. 변경은 되돌렸다.
+    - 확인된 것: cmdline 정상, user-data 서버 200, 호스트↔게스트 ping 정상, ext4/xfs user-data 구조 동일. subiquity는 `no autoinstall found in cloud-config` 후 대화형(`skipping Locale as interactive`)으로 진행했다. cloud-init이 user-data를 못 받은 이유는 미확인.
+    - 진단 규칙: 콘솔 출력은 캡처나 복사한 텍스트로 받는다(옮겨 적지 않는다). 정체 중 `cloud-init status --long`, `/var/log/cloud-init.log`, `/var/log/installer/subiquity-server-debug.log`를 확보한 뒤 입력을 바꾸지 않은 재시도와 비교한다. 이 화면(autoinstall 없이 뜬 대화형 설치기)과 mistakes-log #28(설치기 커널 Oops)은 증상이 달라 구분한다.
+    - 빌드 정리: 빌드 중인 VM의 output 디렉터리를 먼저 지우면 VM이 살아남는다. 먼저 `vmrun stop`으로 종료하고 지운다.
