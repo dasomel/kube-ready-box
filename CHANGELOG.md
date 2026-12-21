@@ -15,8 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   CVE-2026-150246 (Ubuntu 24.04), Rocky kernel 5.14.0-741.32+/glibc/expat/dbus HIGH and CRITICAL fixes.
   Ubuntu 0.3.9 and Rocky 0.1.7 passed the Trivy gate (0 fixable CRITICAL/HIGH) and, for vmware_desktop arm64,
   the boot check; amd64 boot evidence is the `build-amd64.yml` runs 50297028742 / 50297035152.
-- `ubuntu-26.04-xfs` `vmware_desktop` arm64 was **not** rebuilt: the installer stalled in four consecutive
-  attempts (mistakes-log #28). It stays at 0.3.8, so it still carries the CVEs the scan reports.
+- `ubuntu-26.04-xfs` `vmware_desktop` arm64 0.3.9 was added to the release on 2026-12-21 (built at `a0616be`,
+  docs-only after `1b7c87b`; Trivy gate PASS, boot check PASS). It missed the 2026-12-19 release because the
+  installer did not pick up autoinstall in six attempts (#142, mistakes-log #35).
 - arm64 boxes were built at `4708fce`, amd64 CI boxes at `1b7c87b` (adds the `SANDBOX_PROFILE`-only gVisor pin
   from #139).
 
