@@ -11,6 +11,8 @@
 #                                     [--only 'ubuntu 24.04 xfs'] [--dry-run]
 #   --only      "<os> <os-version> <fs>" 한 줄과 정확히 일치하는 대상만 (예: 'rocky 9 xfs')
 #   --dry-run   빌드 없이 대상/명령만 출력
+# Ubuntu 26.04 는 각 시도 직전에 tools/release/wait-dhcp-lease.py 로 이전 빌드 VM 의 낡은 DHCP 임대가 끝날 때까지
+# 기다린다(--dry-run 은 기다리지 않는다). 못 기다리면 그 시도를 빌드하지 않고 실패로 센다.
 # 로그: packer/logs/release-<ver>-<os>-<osver>-<fs>-try<N>.out
 # exit: 실패한 대상 수(최대 255). 0 이면 전부 dist 에 있다. 사용법 오류는 64.
 #
@@ -20,6 +22,12 @@
 #     이전 빌드의 .box 가 남아 있는데 이번 빌드가 죽은 경우를 성공으로 오인하지 않기 위해서다.
 # D3: 두 번째 시도에서도 실패하면 그 대상만 실패로 세고 다음 대상으로 넘어간다
 #     (한 대상이 전체 릴리스 빌드를 멈추지 않게). escape hatch: --only 로 하나만 다시 돌린다.
+# D4: Ubuntu 26.04 는 시도 직전에 낡은 DHCP 임대를 기다린다(wait-dhcp-lease.py). 26.04 설치기는 부팅마다 다른
+#     DHCP client-id 를 보내는데, 빌드 VM 의 MAC 은 같고 vmnet-dhcpd 는 임대를 30분 유지한다. 직전 26.04 빌드(성공이든
+#     강제 종료든)가 임대를 남기면 서버가 같은 주소를 OFFER 한 뒤 REQUEST 를 NAK 해서 설치기가 cloud-init 데이터소스
+#     없이 대화형으로 떨어진다(docs/mistakes-log.md #35). 비용: 같은 OS 를 연달아 빌드하면 시도당 최대 약 35분 대기(못 기다리면 그 대상은 재시도 없이 실패).
+#     못 기다리면(exit != 0) 멈출 빌드를 시작하지 않고 그 시도를 실패로 센다. escape hatch: VMware 가 아니거나
+#     leases 파일이 없거나 못 읽으면 헬퍼가 0 으로 통과한다.
 set -uo pipefail
 
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
@@ -76,7 +84,7 @@ cd "$REPO/packer" || exit 1
 [ "$DRY_RUN" -eq 1 ] || mkdir -p dist logs
 
 build_one() { # os osver fs boxver
-  local os=$1 ver=$2 fs=$3 bv=$4 src dst try stamp rc
+  local os=$1 ver=$2 fs=$3 bv=$4 src dst try stamp rc f plogs wrc
   local args=()
   if [ "$os" = rocky ]; then
     src="output-vagrant/rocky-$ver-$fs-vmware-arm64.box"
@@ -94,6 +102,19 @@ build_one() { # os osver fs boxver
   fi
   if [ -s "$dst" ]; then echo "SKIP $dst"; return 0; fi
   for try in 1 2; do
+    # D4: Ubuntu 26.04 만 해당한다(24.04/Rocky 는 같은 OS 를 연달아 빌드해도 문제없었다). 같은 OS 의
+    #     최근 120분 안의 이전 시도 로그에서 빌드 VM 의 MAC 을 읽는다.
+    if [ "$os" = ubuntu ] && [ "$ver" = 26.04 ]; then
+      plogs=()
+      while IFS= read -r f; do plogs+=(--packer-log "$f"); done < <(find logs -maxdepth 1 -name "release-*-$os-$ver-*.out" -mmin -120 2>/dev/null)
+      # 직접 돌린 packer/build.sh 는 release-*.out 로그를 남기지 않으므로 26.04 빌드 VM 의 MAC 도 함께 넘긴다(mistakes-log #35).
+      python3 "$REPO/tools/release/wait-dhcp-lease.py" --mac 00:0c:29:36:5e:83 ${plogs[@]+"${plogs[@]}"}
+      wrc=$?
+      if [ "$wrc" -ne 0 ]; then
+        echo "=== $(date '+%F %T') FAIL $os $ver $fs try=$try: wait-dhcp-lease.py rc=$wrc (1 = lease outlasts max-wait, else helper error); build not started"
+        return 1
+      fi
+    fi
     stamp=$(mktemp)
     echo "=== $(date '+%F %T') BUILD $os $ver $fs try=$try"
     PACKER_LOG=1 ./build.sh "${args[@]}" </dev/null > "logs/release-$bv-$os-$ver-$fs-try$try.out" 2>&1

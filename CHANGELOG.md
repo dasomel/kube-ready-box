@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `tools/release/build-arm64.sh` waits for stale VMware DHCP leases before an Ubuntu 26.04 build attempt
+  (`tools/release/wait-dhcp-lease.py`). The 26.04 installer sends a new DHCP client-id every boot; a lease left by the
+  previous 26.04 build VM (same MAC, 30 minutes) made `vmnet-dhcpd` NAK it, so cloud-init got no autoinstall data and the
+  installer hung on the language screen (#142, mistakes-log #35). No box content changes.
+
 ## [0.3.9] - 2026-12-19
 
 ### Security
