@@ -3,7 +3,7 @@
   "release": "v0.3.9",
   "source_commit": "1b7c87b",
   "observed_at": "2026-12-19",
-  "trigger": "Box CVE scan #136: rebuild for yq v4.55.1 (CVE-2026-97054), OS package HIGH/CRITICAL (shadow, kernel, glibc; Rocky expat/dbus). arm64 boxes built at 4708fce, amd64 CI boxes at 1b7c87b (#139 gVisor pin); ubuntu-26.04-xfs arm64 not built (installer stall x4, mistakes-log #28), stays 0.3.8",
+  "trigger": "Box CVE scan #136: rebuild for yq v4.55.1 (CVE-2026-97054), OS package HIGH/CRITICAL (shadow, kernel, glibc; Rocky expat/dbus). arm64 boxes built at 4708fce, amd64 CI boxes at 1b7c87b (#139 gVisor pin); ubuntu-26.04-xfs arm64 added 2026-12-21, built at a0616be (docs-only after 1b7c87b) after the installer stalls of 12-18/19 (#142, mistakes-log #35)",
   "images": [
     {
       "file": "rocky-9-ext4-vmware_desktop-arm64-0.1.7.box",
@@ -228,6 +228,31 @@
         "log": "https://github.com/dasomel/kube-ready-box/actions/runs/50297035152",
         "attempts": [
           "build-amd64.yml run 50297035152 (xfs job): success"
+        ],
+        "note": null
+      }
+    },
+    {
+      "file": "ubuntu-26.04-xfs-vmware_desktop-arm64-0.3.9.box",
+      "sha256": "42cfe54a753b39ba3791e963a6f48a5e5f1b66211b2842607ad849c924e9e5f7",
+      "box": "dasomel/ubuntu-26.04-xfs",
+      "version": "0.3.9",
+      "provider": "vmware_desktop",
+      "architecture": "arm64",
+      "kernel": "7.0.0-48-generic",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "PASS",
+        "log": "boot-ubuntu-26.04-xfs-try1.log",
+        "attempts": [
+          "boot-ubuntu-26.04-xfs-try1.log:rc=0"
         ],
         "note": null
       }

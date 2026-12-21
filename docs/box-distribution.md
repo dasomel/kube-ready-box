@@ -52,7 +52,7 @@ Vagrant verifies the catalog checksum. `vagrant box outdated` and `vagrant box u
 | `ubuntu-24.04-ext4` | 0.3.9 | `vmware_desktop` (arm64), `virtualbox` (amd64) |
 | `ubuntu-24.04-xfs` | 0.3.9 | `vmware_desktop` (arm64), `virtualbox` (amd64) |
 | `ubuntu-26.04-ext4` | 0.3.9 | `vmware_desktop` (arm64), `virtualbox` (amd64) |
-| `ubuntu-26.04-xfs` | 0.3.9 (`virtualbox` amd64), 0.3.8 (`vmware_desktop` arm64: the 0.3.9 installer stalled four times, mistakes-log #28) | `vmware_desktop` (arm64), `virtualbox` (amd64) |
+| `ubuntu-26.04-xfs` | 0.3.9 | `vmware_desktop` (arm64), `virtualbox` (amd64) |
 | `rocky-9-ext4` | 0.1.7 | `vmware_desktop` (arm64) |
 | `rocky-9-xfs` | 0.1.7 | `vmware_desktop` (arm64) |
 | `nixos-kube-ready` | 0.2.5 | `libvirt` (arm64; vagrant-libvirt, or vagrant-qemu) |
