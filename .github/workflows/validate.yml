@@ -197,6 +197,7 @@ jobs:
           bash tools/tests/sbom-upgrade-diff-test.sh
           bash tools/test-identity-capability-detection.sh
           bash tools/tests/release-promote-test.sh
+          bash tools/tests/release-wait-dhcp-lease-test.sh
           bash tools/tests/node-readiness-drift-test.sh
           bash tools/tests/airgap-bundle-verify-test.sh
           bash tools/tests/node-time-readiness-test.sh
