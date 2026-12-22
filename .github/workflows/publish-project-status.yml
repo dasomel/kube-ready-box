@@ -62,7 +62,7 @@ jobs:
   publish:
     needs: status
     if: needs.status.outputs.has_token == 'true'
-    uses: dasomel/openforge/.github/workflows/publish-project-status.yml@d702363e24bbb56d5e28aec9e7fb20a56c1ea519 # main 2026-09-07
+    uses: dasomel/openforge/.github/workflows/publish-project-status.yml@b6ef7229bf5ca639cd9257956291c8a965af5802 # main 2026-12-23
     with:
       project: kube-ready-box
       repository: dasomel/kube-ready-box
