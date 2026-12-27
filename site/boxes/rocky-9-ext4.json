@@ -3,6 +3,19 @@
   "description": "Kubernetes-ready rocky-9-ext4 box (arm64, vmware_desktop). MIT License. https://github.com/dasomel/kube-ready-box",
   "versions": [
     {
+      "version": "0.1.8",
+      "providers": [
+        {
+          "name": "vmware_desktop",
+          "url": "https://github.com/dasomel/kube-ready-box/releases/download/v0.3.10/rocky-9-ext4-vmware_desktop-arm64-0.1.8.box",
+          "checksum_type": "sha256",
+          "checksum": "2358e15ceeca4b6a1540e4c3698394f3cb7420383b781fee599775feb57ab63c",
+          "architecture": "arm64",
+          "default_architecture": true
+        }
+      ]
+    },
+    {
       "version": "0.1.7",
       "providers": [
         {

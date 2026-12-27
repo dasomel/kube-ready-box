@@ -15,6 +15,8 @@ packer/dist 의 .box 와 packer/dist/evidence 의 스캔/부팅 결과로 두 �
   파일의 sha256 과 같아야 한다(스캔 뒤 박스가 바뀌지 않았다는 증거).
 - arm64 박스는 boot-<short>-try<N>.log 가 있고 "마지막 시도"의 마지막 줄이 boot_rc=0 이어야 한다.
   (D1: 재시도 이력은 attempts 에 남고, 성공 뒤에 다시 실패한 시도가 있으면 최신이 우선이라 거부한다.)
+  (D3: --boot-not-run <short>=<이유> 는 그 arm64 박스의 boot 를 status=UNKNOWN 으로 남긴다. PASS 로 세지 않는다.
+  소유자가 부팅 증거 없이 릴리스하기로 한 경우에만 쓴다. 이유는 note 와 attempts 에 그대로 남는다.)
 - amd64 박스는 --ci-run <short>=<build-amd64.yml run id> 가 있어야 한다.
 - 계열별 기대 버전: ubuntu 는 릴리스 번호, 그 외는 --expect-version <family>=<ver>. 다르면 거부한다
   (D2: dist 에 이전 릴리스 .box 가 남아 있으면 조용히 건너뛰지 않고 거부한다. 치우거나 --dist 를 바꾼다).
@@ -163,7 +165,10 @@ def build_image(box_path, fields, args, ev_dir, ci_runs, errors):
 
     kernel = None
     boot = None
-    if arch == "arm64":
+    if arch == "arm64" and short in args.boot_not_run:
+        why = args.boot_not_run[short]
+        boot = {"status": "UNKNOWN", "log": None, "attempts": ["not run: %s" % why], "note": why}
+    elif arch == "arm64":
         res = read_boot(ev_dir, short, errors)
         if res:
             boot, kernel = res
@@ -218,6 +223,7 @@ def parse_args(argv):
     ap.add_argument("--out-dir", help="default: <dist>")
     ap.add_argument("--ci-run", action="append", default=[], metavar="SHORT=RUN_ID")
     ap.add_argument("--expect-version", action="append", default=[], metavar="FAMILY=VER")
+    ap.add_argument("--boot-not-run", dest="boot_not_run_raw", action="append", default=[], metavar="SHORT=REASON")
     ap.add_argument("--extra-image", action="append", default=[], metavar="JSON")
     ap.add_argument("--observed-at", default=date.today().isoformat())
     a = ap.parse_args(argv)
@@ -236,6 +242,12 @@ def parse_args(argv):
         if not sep or not short or not re.match(r"^[0-9]+$", run):
             ap.error("--ci-run needs SHORT=<numeric run id>, got %r" % item)
         a.ci_runs[short] = run
+    a.boot_not_run = {}
+    for item in a.boot_not_run_raw:
+        short, sep, why = item.partition("=")
+        if not sep or not short or not why.strip():
+            ap.error("--boot-not-run needs SHORT=<reason>, got %r" % item)
+        a.boot_not_run[short] = why.strip()
     a.evidence_dir = a.evidence_dir or os.path.join(a.dist, "evidence")
     a.out_dir = a.out_dir or a.dist
     a.trivy_version = trivy_version(repo)

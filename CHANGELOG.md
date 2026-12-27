@@ -14,6 +14,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   previous 26.04 build VM (same MAC, 30 minutes) made `vmnet-dhcpd` NAK it, so cloud-init got no autoinstall data and the
   installer hung on the language screen (#142, mistakes-log #35). No box content changes.
 
+## [0.3.10] - 2026-12-27
+
+### Security
+
+- Rebuild for Box CVE scan #150: Ubuntu 24.04 kernel `6.8.0-155` -> `6.8.0-163` and 26.04 kernel `7.0.0-48` -> `7.0.0-56`
+  (linux image, headers, modules, tools, `linux-libc-dev`), and the Rocky 9 grub2, samba/ldb/talloc, sqlite and
+  shadow-utils HIGH fixes published on 2026-12-24. The 0.3.9 boxes were unchanged; the advisories were new. Ubuntu 0.3.10
+  and Rocky 0.1.8 passed the Trivy gate (0 fixable CRITICAL/HIGH) for all 10 images; amd64 boot evidence is the
+  `build-amd64.yml` runs 52030609245 (24.04, second attempt after a firmware-menu boot stall) and 51736360819 (26.04).
+- **arm64 boot checks were not run** (owner decision, evidence `boot.status` = `UNKNOWN`): a running narwhal `master-1`
+  VM shares vmnet, and `vagrant up` reached it instead of the new VM (mistakes-log #36). Scan evidence is complete.
+- arm64 boxes and amd64 CI boxes were built at `7b1a745`.
+
+### Fixed
+
+- `tools/release/verify-candidate.sh` refuses the boot stage while any other VMware VM is running, and checks right after
+  `vagrant up` that the guest MAC equals the new VM's vmx MAC (D7).
+- `tools/release/evidence.py --boot-not-run SHORT=REASON` records an arm64 box without boot evidence as `UNKNOWN`
+  instead of refusing; it is never counted as PASS.
+
 ## [0.3.9] - 2026-12-19
 
 ### Security

@@ -205,3 +205,10 @@
     - 오진 기록: 사용자가 콘솔에서 옮겨 적은 `/proc/cmdline`(`d=noclod-net`)을 키 유실의 증거로 보고 `boot_key_interval`을 추가했다가 되돌렸다. 옮겨 적은 글에는 `journalcti`, `--no-paper` 같은 오타가 섞여 있었다. 콘솔 출력은 캡처나 복사한 텍스트로 받는다.
     - 해결: `tools/release/build-arm64.sh`가 Ubuntu 26.04 시도 직전에 `tools/release/wait-dhcp-lease.py`로 같은 OS의 최근 빌드 로그에서 읽은 MAC의 임대가 만료될 때까지 기다린다(시도당 최대 약 35분, 못 기다리면 그 대상은 재시도 없이 실패, `--dry-run`은 기다리지 않는다). 수동 `packer/build.sh` 빌드의 임대도 잡도록 26.04 빌드 VM의 MAC을 기본으로 넘긴다. leases 파일이 없거나 못 읽으면 통과한다(VMware 감지는 하지 않는다). 테스트: `tools/tests/release-wait-dhcp-lease-test.sh`. 박스 내용과 템플릿은 바뀌지 않았다.
     - 진단: 정체한 설치기에서 `Ctrl+Alt+F2` 셸 → `ip -br a`가 IPv6만 있으면 `sudo tcpdump -vni enp2s0 -c 4 port 67 or port 68`로 NAK를 본다. VNC로는 VMX의 `RemoteDisplay.vnc.password`로 접속해 콘솔을 캡처하고 키를 보낼 수 있다. 정체한 빌드는 `vmrun stop` 후 임대가 만료될 때까지(≤30분) 다음 26.04 빌드를 시작하지 않는다. 빌드 중인 VM의 output 디렉터리를 먼저 지우면 VM이 살아남으므로 먼저 `vmrun stop`한다. mistakes-log #28(설치기 커널 Oops)과 증상이 다르니 구분한다.
+
+36. **VMware 부팅 검증은 다른 VM 이 떠 있으면 남의 VM 을 건드린다**
+    - 증상: 2026-12-27 v0.3.10 후보 부팅 검증 중 `vagrant up`이 같은 호스트에서 돌던 narwhal `master-1`에 접속해 그쪽 `authorized_keys`와 `/etc/netplan/50-vagrant.yaml`을 덮어쓰고 네트워크를 다시 적용했다(고정 주소 192.168.56.10 소실, 다른 세션이 복구). 24.04-xfs 부팅은 "SSH connection unexpectedly closed"로 실패했다.
+    - 원인(추론, narwhal 세션의 노드 로그 증거): vagrant-vmware 는 게스트 주소를 공유 vmnet DHCP 임대에서 읽는다. 다른 VM 이 같은 vmnet 에 있으면 새 VM 대신 그 주소를 고를 수 있고, 키 교체와 네트워크 설정 단계가 그쪽에 쓴다. master-1 은 vagrant 비밀번호 로그인을 받는다.
+    - 영향: 그 시간대의 24.04-ext4, 26.04-ext4 boot=PASS 는 증명되지 않은 것으로 보고 로그를 `packer/logs/suspect-boot-20261227/`로 치웠다. (guest-check 에 `containerd not installed`가 찍혀 k8s 마스터와는 맞지 않지만 증거로 세지 않는다.)
+    - 해결: `verify-candidate.sh`가 다른 VMware VM 이 떠 있으면 boot 를 시작하지 않고(D7), `vagrant up` 직후 게스트 MAC 을 새 VM 의 vmx MAC 과 대조한다. 이 가드는 이번 사고에서 실제로 시험하지 못했다(가드를 넣은 뒤에는 master-1 이 계속 떠 있어 boot 를 돌리지 못했다).
+    - 규칙: 부팅 검증 전에 `vmrun list`로 다른 VM 이 없는지 확인한다. 있으면 소유자가 멈추게 한 뒤 돌린다. 릴리스 후보가 boot 증거 없이 나가면 evidence 의 `boot.status`는 `UNKNOWN`이다.
