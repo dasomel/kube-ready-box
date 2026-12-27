@@ -23,6 +23,10 @@
 #     세지 않는다(amd64 는 build-amd64.yml 의 Boot test 가 증거다).
 # D4: all 에서 scan 이 FAIL/UNKNOWN 이면 박스를 다시 빌드해야 하므로 VM 부팅 시간을 쓰지 않는다.
 #     escape hatch: --stage boot 로 따로 돌린다.
+# D7: 다른 VMware VM 이 떠 있으면 boot 를 시작하지 않고, vagrant up 직후 게스트 MAC 이 새 VM 의 vmx MAC 과 같은지
+#     확인한다. vagrant-vmware 는 게스트 주소를 공유 vmnet DHCP 임대에서 읽어, 다른 프로젝트의 VM(narwhal master-1)을 새 VM
+#     으로 오인해 키 교체/netplan 을 그쪽에 쓴 적이 있다(2026-12-27, mistakes-log #36). 비용: 다른 VM 을 먼저 멈춰야 한다.
+#     escape hatch 없음(오인은 남의 VM 을 바꾼다).
 # D5: boot 로그 번호는 기존 로그 다음 번호다. 재시도 이력이 evidence.py 의 attempts 로 남는다.
 #     vagrant 중 어느 단계가 죽어도 마지막 줄에 boot_rc 를 쓰고 VM/임시 박스를 정리한다(trap).
 set -uo pipefail
@@ -164,11 +168,16 @@ boot_body() { # $1=log number
     rm -rf "$BOOT_DIR"
   }
   trap cleanup EXIT
+  others=$(vmrun -T fusion list 2>/dev/null | sed -n 's/^Total running VMs: *//p')
+  [ "${others:-unknown}" = 0 ] || { echo "boot refused (D7): other VMware VMs are running or vmrun list failed (running=${others:-unknown}); stop them first"; exit 1; }
   cp "$REPO/test-vm/vmware/Vagrantfile" "$d/Vagrantfile"
   cd "$d"
   export VAGRANT_BOX=$vbox
   vagrant box add --force --name "$vbox" --provider vmware_desktop "$BOX"
   vagrant up --provider vmware_desktop
+  vmx_mac=$(sed -n 's/^ethernet0.generatedAddress *= *"\(.*\)"/\1/p' "$d"/.vagrant/machines/default/vmware_desktop/*/*.vmx | tr 'A-F' 'a-f' | head -1)
+  guest_macs=$(vagrant ssh -c 'cat /sys/class/net/*/address' | tr -d '\r' | tr 'A-F' 'a-f')
+  [ -n "$vmx_mac" ] && grep -qx "$vmx_mac" <<<"$guest_macs" || { echo "boot refused (D7): guest MAC does not match the new VM's vmx MAC ($vmx_mac); vagrant reached another machine"; exit 1; }
   vagrant upload "$REPO/test-vm/guest-check.sh" /tmp/guest-check.sh
   vagrant ssh -c 'bash /tmp/guest-check.sh'
   vagrant reload

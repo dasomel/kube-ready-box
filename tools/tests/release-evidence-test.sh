@@ -137,4 +137,19 @@ rm "$E/scan-rocky-9-xfs-arm64.summary.json"
 RC=0; python3 "$EVID" --release v0.3.5 --source-commit abc --trigger t --dist "$D" --ci-run ubuntu-24.04-ext4=1111 \
   --expect-version rocky=0.1.4 --extra-image "$F/nixos.json" --out-dir "$F/out" 2>"$F/stderr" >/dev/null || RC=$?
 refused stale_out "removed stale"
+# 16) --boot-not-run: 로그 없는 arm64 박스는 boot=UNKNOWN 으로 남고 PASS 로 세지 않는다. 이유 없는 옵션은 거부.
+fixture bnr; rm "$E/boot-rocky-9-xfs-try1.log"
+RC=0; python3 "$EVID" --release v0.3.5 --source-commit abc --trigger t --dist "$D" --ci-run ubuntu-24.04-ext4=1111 \
+  --expect-version rocky=0.1.4 --extra-image "$F/nixos.json" --boot-not-run "rocky-9-xfs=owner decision" \
+  --out-dir "$F/out" 2>"$F/stderr" >/dev/null || RC=$?
+[ "$RC" -eq 0 ] || { cat "$F/stderr" >&2; fail "bnr: exit $RC"; }
+python3 - "$F/out/v0.3.5-evidence.json" <<'PY' || fail "bnr: evidence content"
+import json, sys
+im = {i["file"]: i for i in json.load(open(sys.argv[1]))["images"]}
+b = im["rocky-9-xfs-vmware_desktop-arm64-0.1.4.box"]["boot"]
+assert b == {"status": "UNKNOWN", "log": None, "attempts": ["not run: owner decision"], "note": "owner decision"}, b
+assert im["ubuntu-24.04-ext4-vmware_desktop-arm64-0.3.5.box"]["boot"]["status"] == "PASS"
+PY
+RC=0; python3 "$EVID" --release v0.3.5 --source-commit abc --trigger t --dist "$D" --boot-not-run "rocky-9-xfs=" 2>"$F/stderr" >/dev/null || RC=$?
+[ "$RC" -ne 0 ] && grep -q "needs SHORT=<reason>" "$F/stderr" || fail "bnr: empty reason must be rejected"
 echo "PASS release-evidence-test"

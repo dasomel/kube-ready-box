@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "release": "v0.3.10",
+  "source_commit": "7b1a745",
+  "observed_at": "2026-12-27",
+  "trigger": "Box CVE scan #150: Ubuntu kernel 6.8.0-163 / 7.0.0-56 and Rocky 9 grub2/samba/sqlite/shadow-utils fixes published 2026-12-24",
+  "images": [
+    {
+      "file": "rocky-9-ext4-vmware_desktop-arm64-0.1.8.box",
+      "sha256": "2358e15ceeca4b6a1540e4c3698394f3cb7420383b781fee599775feb57ab63c",
+      "box": "dasomel/rocky-9-ext4",
+      "version": "0.1.8",
+      "provider": "vmware_desktop",
+      "architecture": "arm64",
+      "kernel": null,
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "UNKNOWN",
+        "log": null,
+        "attempts": [
+          "not run: owner decision 2026-12-27: arm64 boot check not run; a running narwhal master-1 shares vmnet and vagrant up reached the wrong VM (mistakes-log #36)"
+        ],
+        "note": "owner decision 2026-12-27: arm64 boot check not run; a running narwhal master-1 shares vmnet and vagrant up reached the wrong VM (mistakes-log #36)"
+      }
+    },
+    {
+      "file": "rocky-9-xfs-vmware_desktop-arm64-0.1.8.box",
+      "sha256": "08629fdd6edef51c77dd130f926635023c15f4ca799ae0c8bb40908bc0ada62e",
+      "box": "dasomel/rocky-9-xfs",
+      "version": "0.1.8",
+      "provider": "vmware_desktop",
+      "architecture": "arm64",
+      "kernel": null,
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "UNKNOWN",
+        "log": null,
+        "attempts": [
+          "not run: owner decision 2026-12-27: arm64 boot check not run; a running narwhal master-1 shares vmnet and vagrant up reached the wrong VM (mistakes-log #36)"
+        ],
+        "note": "owner decision 2026-12-27: arm64 boot check not run; a running narwhal master-1 shares vmnet and vagrant up reached the wrong VM (mistakes-log #36)"
+      }
+    },
+    {
+      "file": "ubuntu-24.04-ext4-virtualbox-amd64-0.3.10.box",
+      "sha256": "a097f8a4287ac58dd76aac90384e5aede23709c412d2d20c676ab688f0ddc82c",
+      "box": "dasomel/ubuntu-24.04-ext4",
+      "version": "0.3.10",
+      "provider": "virtualbox",
+      "architecture": "amd64",
+      "kernel": "6.8.0-163-generic",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "PASS",
+        "log": "https://github.com/dasomel/kube-ready-box/actions/runs/52030609245",
+        "attempts": [
+          "build-amd64.yml run 52030609245 (ext4 job): success"
+        ],
+        "note": null
+      }
+    },
+    {
+      "file": "ubuntu-24.04-ext4-vmware_desktop-arm64-0.3.10.box",
+      "sha256": "6fc932ebb847187b78ddf7473728ebab5dfe3adcc01df2330b39b55b49f77fc3",
+      "box": "dasomel/ubuntu-24.04-ext4",
+      "version": "0.3.10",
+      "provider": "vmware_desktop",
+      "architecture": "arm64",
+      "kernel": "6.8.0-163-generic",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "UNKNOWN",
+        "log": null,
+        "attempts": [
+          "not run: owner decision 2026-12-27: arm64 boot check not run; a running narwhal master-1 shares vmnet and vagrant up reached the wrong VM (mistakes-log #36)"
+        ],
+        "note": "owner decision 2026-12-27: arm64 boot check not run; a running narwhal master-1 shares vmnet and vagrant up reached the wrong VM (mistakes-log #36)"
+      }
+    },
+    {
+      "file": "ubuntu-24.04-xfs-virtualbox-amd64-0.3.10.box",
+      "sha256": "28f35eace3083c817a09498beb9c4d193bb10efef8db0f66a3cd3170e4c9ec8f",
+      "box": "dasomel/ubuntu-24.04-xfs",
+      "version": "0.3.10",
+      "provider": "virtualbox",
+      "architecture": "amd64",
+      "kernel": "6.8.0-163-generic",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "PASS",
+        "log": "https://github.com/dasomel/kube-ready-box/actions/runs/52030609245",
+        "attempts": [
+          "build-amd64.yml run 52030609245 (xfs job): success"
+        ],
+        "note": null
+      }
+    },
+    {
+      "file": "ubuntu-24.04-xfs-vmware_desktop-arm64-0.3.10.box",
+      "sha256": "8af23fde304f5e75c25b188d3ff59cf46378d515c294fdf52b61e9a589f40903",
+      "box": "dasomel/ubuntu-24.04-xfs",
+      "version": "0.3.10",
+      "provider": "vmware_desktop",
+      "architecture": "arm64",
+      "kernel": "6.8.0-163-generic",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "UNKNOWN",
+        "log": null,
+        "attempts": [
+          "not run: owner decision 2026-12-27: arm64 boot check not run; a running narwhal master-1 shares vmnet and vagrant up reached the wrong VM (mistakes-log #36)"
+        ],
+        "note": "owner decision 2026-12-27: arm64 boot check not run; a running narwhal master-1 shares vmnet and vagrant up reached the wrong VM (mistakes-log #36)"
+      }
+    },
+    {
+      "file": "ubuntu-26.04-ext4-virtualbox-amd64-0.3.10.box",
+      "sha256": "74f081dd8dfdb6afb34a0f99547cb1336b93858f6c15f5bdf2fcb6a11f15c494",
+      "box": "dasomel/ubuntu-26.04-ext4",
+      "version": "0.3.10",
+      "provider": "virtualbox",
+      "architecture": "amd64",
+      "kernel": "7.0.0-56-generic",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "PASS",
+        "log": "https://github.com/dasomel/kube-ready-box/actions/runs/51736360819",
+        "attempts": [
+          "build-amd64.yml run 51736360819 (ext4 job): success"
+        ],
+        "note": null
+      }
+    },
+    {
+      "file": "ubuntu-26.04-ext4-vmware_desktop-arm64-0.3.10.box",
+      "sha256": "06556e95b9e526e146296fd1abb70d0e36d4ad2575458cb9697654775db65e01",
+      "box": "dasomel/ubuntu-26.04-ext4",
+      "version": "0.3.10",
+      "provider": "vmware_desktop",
+      "architecture": "arm64",
+      "kernel": "7.0.0-56-generic",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "UNKNOWN",
+        "log": null,
+        "attempts": [
+          "not run: owner decision 2026-12-27: arm64 boot check not run; a running narwhal master-1 shares vmnet and vagrant up reached the wrong VM (mistakes-log #36)"
+        ],
+        "note": "owner decision 2026-12-27: arm64 boot check not run; a running narwhal master-1 shares vmnet and vagrant up reached the wrong VM (mistakes-log #36)"
+      }
+    },
+    {
+      "file": "ubuntu-26.04-xfs-virtualbox-amd64-0.3.10.box",
+      "sha256": "3e85afc235adaffb4abc5af319e24fca19dabacd79ccd7c844a333c768285d4e",
+      "box": "dasomel/ubuntu-26.04-xfs",
+      "version": "0.3.10",
+      "provider": "virtualbox",
+      "architecture": "amd64",
+      "kernel": "7.0.0-56-generic",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "PASS",
+        "log": "https://github.com/dasomel/kube-ready-box/actions/runs/51736360819",
+        "attempts": [
+          "build-amd64.yml run 51736360819 (xfs job): success"
+        ],
+        "note": null
+      }
+    },
+    {
+      "file": "ubuntu-26.04-xfs-vmware_desktop-arm64-0.3.10.box",
+      "sha256": "bc3a601e2d57842b875895bf91381a41f4f5d5239f7466f7b0292c2d8cd773cb",
+      "box": "dasomel/ubuntu-26.04-xfs",
+      "version": "0.3.10",
+      "provider": "vmware_desktop",
+      "architecture": "arm64",
+      "kernel": "7.0.0-56-generic",
+      "scan": {
+        "status": "PASS",
+        "fixable": {},
+        "binaries_scanned": [
+          "usr/local/bin/yq"
+        ],
+        "tool": "trivy 0.76.0 via tools/box-cve-scan.sh (BOX_FILE, candidate catalog)"
+      },
+      "boot": {
+        "status": "UNKNOWN",
+        "log": null,
+        "attempts": [
+          "not run: owner decision 2026-12-27: arm64 boot check not run; a running narwhal master-1 shares vmnet and vagrant up reached the wrong VM (mistakes-log #36)"
+        ],
+        "note": "owner decision 2026-12-27: arm64 boot check not run; a running narwhal master-1 shares vmnet and vagrant up reached the wrong VM (mistakes-log #36)"
+      }
+    }
+  ]
+}
